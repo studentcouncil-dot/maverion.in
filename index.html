@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hallucinate – AI Hackathon 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow+Condensed:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --dark: #132b24;
+    --darker: #0e2019;
+    --cream: #f0edcc;
+    --green: #1a4a34;
+    --accent-green: #2ecc71;
+    --neon: #39ff60;
+  }
+
+  body {
+    background: #1a1a1a;
+    font-family: 'Barlow', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px;
+  }
+
+  .slide {
+    width: 1300px;
+    height: 920px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  /* ===================== SLIDE 1 – COVER ===================== */
+  .slide-1 {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-1 .top-bar {
+    background: var(--cream);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .mesa-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mesa-icon {
+    width: 52px; height: 52px;
+    background: var(--darker);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .mesa-icon svg { width: 32px; height: 32px; }
+
+  .mesa-text { display: flex; flex-direction: column; line-height: 1; }
+  .mesa-name { font-family: 'Barlow', sans-serif; font-weight: 800; font-size: 26px; color: var(--darker); letter-spacing: 1px; }
+  .mesa-sub { font-size: 9px; letter-spacing: 2px; color: var(--darker); font-weight: 600; text-transform: uppercase; }
+
+  /* concentric arc top-right */
+  .arc-decoration {
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    overflow: hidden;
+  }
+  .arc-decoration svg { width: 100%; height: 100%; }
+
+  .slide-1 .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 60px;
+    gap: 0;
+  }
+
+  .hackathon-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+
+  .hallucinate-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px;
+    line-height: 0.9;
+    color: var(--darker);
+    letter-spacing: 4px;
+    text-align: center;
+  }
+
+  .hallucinate-title .glow-letter {
+    color: var(--neon);
+    text-shadow: 0 0 30px rgba(57,255,96,0.6), 0 0 60px rgba(57,255,96,0.3);
+  }
+
+  .year-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--darker);
+    letter-spacing: 8px;
+    margin-top: -8px;
+  }
+
+  .slide-1 .bottom-bar {
+    background: var(--darker);
+    padding: 26px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tagline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-align: center;
+  }
+
+  .sponsor-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(240,237,204,0.2);
+  }
+
+  .sponsor-pill {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: rgba(240,237,204,0.7);
+    text-transform: uppercase;
+  }
+
+  /* ===================== SLIDE 2 – HACKATHON DETAILS ===================== */
+  .slide-2 {
+    background: var(--darker);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-2 .top-strip {
+    background: var(--cream);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .slide-2 .content {
+    flex: 1;
+    padding: 48px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .event-name-glowing {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: var(--neon);
+    text-shadow: 0 0 40px rgba(57,255,96,0.5), 0 0 80px rgba(57,255,96,0.2);
+    letter-spacing: 6px;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .date-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--cream);
+    text-align: center;
+    margin-top: 6px;
+    margin-bottom: 32px;
+  }
+
+  .divider { width: 100%; height: 1px; background: rgba(240,237,204,0.2); margin-bottom: 36px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    flex: 1;
+  }
+
+  .stat-block {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-block.bordered-right { border-right: 1px solid rgba(240,237,204,0.2); }
+  .stat-block.bordered-bottom { border-bottom: 1px solid rgba(240,237,204,0.2); }
+
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(240,237,204,0.5);
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--neon);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .stat-value.cream { color: var(--cream); font-size: 60px; }
+
+  .stat-sub {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: rgba(240,237,204,0.55);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .stat-sub span { color: var(--cream); }
+
+  .prize-breakdown {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    color: rgba(240,237,204,0.5);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .prize-breakdown b { color: var(--cream); }
+
+  /* ===================== SLIDE 3 – SCHEDULE ===================== */
+  .slide-3 {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-3 .top-bar {
+    background: var(--cream);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .schedule-title {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 90px;
+    color: var(--darker);
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+
+  .schedule-underline {
+    width: 200px; height: 3px;
+    background: var(--darker);
+    margin: 0 auto 36px;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 0 60px;
+    flex: 1;
+  }
+
+  .day-card {
+    background: var(--darker);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .day-header {
+    background: var(--green);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .day-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 6px 12px;
+    min-width: 52px;
+  }
+
+  .day-date .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .day-date .month {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(240,237,204,0.7);
+    text-transform: uppercase;
+  }
+
+  .day-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .day-pill {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--cream);
+    letter-spacing: 2px;
+    border: 2px solid rgba(240,237,204,0.4);
+    border-radius: 30px;
+    padding: 2px 16px;
+    display: inline-block;
+  }
+
+  .day-weekday {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(240,237,204,0.5);
+    text-transform: uppercase;
+    padding-left: 2px;
+  }
+
+  .day-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .day-item {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--cream);
+    padding-left: 14px;
+    border-left: 3px solid var(--neon);
+    line-height: 1.3;
+  }
+
+  .day-item span {
+    font-size: 12px;
+    color: rgba(240,237,204,0.45);
+    font-weight: 400;
+    display: block;
+  }
+
+  /* ===================== SLIDE 4 – WHAT TO EXPECT / ENTRY FEE ===================== */
+  .slide-4 {
+    background: var(--darker);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-4 .top-strip {
+    background: var(--cream);
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .slide-4 .content {
+    flex: 1;
+    padding: 48px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .section-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 52px;
+    color: var(--cream);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .section-heading .green { color: var(--neon); }
+
+  .perks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+  }
+
+  .perk-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(240,237,204,0.1);
+    border-radius: 10px;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .perk-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .perk-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--cream);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .perk-desc {
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    color: rgba(240,237,204,0.6);
+    line-height: 1.5;
+  }
+
+  .entry-banner {
+    background: var(--green);
+    border-radius: 12px;
+    padding: 24px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .entry-left .entry-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(240,237,204,0.6);
+  }
+
+  .entry-left .entry-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--neon);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .entry-left .entry-sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    color: rgba(240,237,204,0.5);
+  }
+
+  .entry-right {
+    text-align: right;
+  }
+
+  .entry-right .entry-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(240,237,204,0.6);
+  }
+
+  .entry-right .entry-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .entry-right .entry-sub {
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    color: rgba(240,237,204,0.5);
+  }
+
+  .venue-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(240,237,204,0.45);
+    text-align: center;
+  }
+
+  .venue-tag strong { color: var(--cream); }
+
+  /* Print */
+  @media print {
+    body { background: white; padding: 0; gap: 0; }
+    .slide { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =================== SLIDE 1: COVER =================== -->
+<div class="slide slide-1">
+  <!-- Arc decoration top-right -->
+  <div class="arc-decoration">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.6">
+        <path d="M200 0 Q200 200 0 200" stroke="#1a4a34" stroke-width="2.5" fill="none"/>
+        <path d="M200 20 Q180 200 0 180" stroke="#1a4a34" stroke-width="2" fill="none"/>
+        <path d="M200 40 Q160 200 0 160" stroke="#1a4a34" stroke-width="2" fill="none"/>
+        <path d="M200 60 Q140 200 0 140" stroke="#1a4a34" stroke-width="1.8" fill="none"/>
+        <path d="M200 80 Q120 200 0 120" stroke="#1a4a34" stroke-width="1.6" fill="none"/>
+        <path d="M200 100 Q100 200 0 100" stroke="#1a4a34" stroke-width="1.4" fill="none"/>
+        <path d="M200 120 Q80 200 0 80" stroke="#1a4a34" stroke-width="1.2" fill="none"/>
+        <path d="M200 140 Q60 200 0 60" stroke="#1a4a34" stroke-width="1" fill="none"/>
+        <path d="M200 160 Q40 200 0 40" stroke="#1a4a34" stroke-width="0.8" fill="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="top-bar">
+    <div class="mesa-logo">
+      <div class="mesa-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="8" width="28" height="4" rx="1" fill="#f0edcc"/>
+          <rect x="2" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+          <rect x="26" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+          <rect x="14" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+        </svg>
+      </div>
+      <div class="mesa-text">
+        <span class="mesa-name">Mesa</span>
+        <span class="mesa-sub">School of Business</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hackathon-label">Mesa School of Business Presents</div>
+    <div class="hallucinate-title">
+      H<span class="glow-letter">A</span>LLUCIN<span class="glow-letter">A</span>TE
+    </div>
+    <div class="year-tag">2026</div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="tagline">A 48-Hour AI Hackathon Weekend · Mesa School of Business</div>
+    <div class="sponsor-row">
+      <span class="sponsor-pill">HackCulture</span>
+      <span class="sponsor-pill">AI Garage</span>
+      <span class="sponsor-pill">AI Learn Circle</span>
+      <span class="sponsor-pill">Emergent</span>
+    </div>
+  </div>
+</div>
+
+<!-- =================== SLIDE 2: HACKATHON DETAILS =================== -->
+<div class="slide slide-2">
+  <div class="top-strip">
+    <div class="mesa-logo">
+      <div class="mesa-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="8" width="28" height="4" rx="1" fill="#f0edcc"/>
+          <rect x="2" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+          <rect x="26" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+          <rect x="14" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+        </svg>
+      </div>
+      <div class="mesa-text">
+        <span class="mesa-name" style="color:var(--darker)">Mesa</span>
+        <span class="mesa-sub" style="color:var(--darker)">School of Business</span>
+      </div>
+    </div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;color:var(--darker);text-transform:uppercase;">APR 4–5, 2026</div>
+  </div>
+
+  <div class="content">
+    <div class="event-name-glowing">HALLUCINATE</div>
+    <div class="date-tag">— APR 4–5, 2026 —</div>
+    <div class="divider"></div>
+
+    <div class="stats-grid">
+      <div class="stat-block bordered-right bordered-bottom">
+        <div class="stat-label">Duration</div>
+        <div class="stat-value">48<span style="font-size:36px;color:var(--cream);">HRS</span></div>
+        <div class="stat-sub">Starts Saturday evening · Ends Sunday afternoon</div>
+      </div>
+      <div class="stat-block bordered-bottom">
+        <div class="stat-label">Total Prize Pool</div>
+        <div class="stat-value">₹60K</div>
+        <div class="prize-breakdown">
+          <b>1st</b> Rs 30,000 &nbsp;·&nbsp; <b>2nd</b> Rs 20,000 &nbsp;·&nbsp; <b>3rd</b> Rs 10,000
+        </div>
+      </div>
+      <div class="stat-block bordered-right">
+        <div class="stat-label">Team Size</div>
+        <div class="stat-value cream">2–3</div>
+        <div class="stat-sub">Members per team</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">Registration Fee</div>
+        <div class="stat-value cream">₹2,499</div>
+        <div class="stat-sub">Per team · Registrations closed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== SLIDE 3: SCHEDULE =================== -->
+<div class="slide slide-3">
+  <div class="arc-decoration">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.6">
+        <path d="M200 0 Q200 200 0 200" stroke="#1a4a34" stroke-width="2.5" fill="none"/>
+        <path d="M200 20 Q180 200 0 180" stroke="#1a4a34" stroke-width="2" fill="none"/>
+        <path d="M200 40 Q160 200 0 160" stroke="#1a4a34" stroke-width="2" fill="none"/>
+        <path d="M200 60 Q140 200 0 140" stroke="#1a4a34" stroke-width="1.8" fill="none"/>
+        <path d="M200 80 Q120 200 0 120" stroke="#1a4a34" stroke-width="1.6" fill="none"/>
+        <path d="M200 100 Q100 200 0 100" stroke="#1a4a34" stroke-width="1.4" fill="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="top-bar">
+    <div class="mesa-logo">
+      <div class="mesa-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="8" width="28" height="4" rx="1" fill="#f0edcc"/>
+          <rect x="2" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+          <rect x="26" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+          <rect x="14" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+        </svg>
+      </div>
+      <div class="mesa-text">
+        <span class="mesa-name">Mesa</span>
+        <span class="mesa-sub">School of Business</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="schedule-title">Schedule</div>
+  <div class="schedule-underline"></div>
+
+  <div class="schedule-grid">
+    <!-- Day 1 -->
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-date">
+          <span class="num">4</span>
+          <span class="month">APR</span>
+        </div>
+        <div class="day-label">
+          <div class="day-pill">DAY 1</div>
+          <div class="day-weekday">Saturday</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-item">Opening Ceremony &amp; Briefing<span>Team check-in and problem statement reveal</span></div>
+        <div class="day-item">Hackathon Kickoff<span>Building begins — 48-hour clock starts</span></div>
+        <div class="day-item">Mentor Sessions<span>Live guidance from industry experts</span></div>
+        <div class="day-item">Midnight Snacks &amp; Fuel<span>Powered through the night</span></div>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card">
+      <div class="day-header" style="background:#1f5c3c;">
+        <div class="day-date">
+          <span class="num">5</span>
+          <span class="month">APR</span>
+        </div>
+        <div class="day-label">
+          <div class="day-pill">DAY 2</div>
+          <div class="day-weekday">Sunday</div>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="day-item">Final Submissions<span>Wrap up your builds — time's up!</span></div>
+        <div class="day-item">Demo &amp; Presentations<span>Pitch to the judging panel</span></div>
+        <div class="day-item">Judging &amp; Deliberations<span>Jury evaluates all projects</span></div>
+        <div class="day-item">🏆 Winners Announced<span>Prize distribution ceremony</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 20px 60px 0; text-align:center;">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:2px;color:rgba(19,43,36,0.5);text-transform:uppercase;">Venue · Mesa School of Business Campus · Bengaluru</div>
+  </div>
+</div>
+
+<!-- =================== SLIDE 4: WHAT TO EXPECT + ENTRY =================== -->
+<div class="slide slide-4">
+  <div class="top-strip">
+    <div class="mesa-logo">
+      <div class="mesa-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="8" width="28" height="4" rx="1" fill="#f0edcc"/>
+          <rect x="2" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+          <rect x="26" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+          <rect x="14" y="8" width="4" height="18" rx="1" fill="#f0edcc"/>
+        </svg>
+      </div>
+      <div class="mesa-text">
+        <span class="mesa-name" style="color:var(--darker)">Mesa</span>
+        <span class="mesa-sub" style="color:var(--darker)">School of Business</span>
+      </div>
+    </div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;color:var(--darker);text-transform:uppercase;">Hallucinate 2026</div>
+  </div>
+
+  <div class="content">
+    <div class="section-heading">What's in it for <span class="green">you?</span></div>
+
+    <div class="perks-grid">
+      <div class="perk-card">
+        <div class="perk-icon">🤝</div>
+        <div class="perk-title">Expert Mentors</div>
+        <div class="perk-desc">Get live guidance from mentors across AI, product, and business. Real feedback, real time.</div>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">🧠</div>
+        <div class="perk-title">Real AI Challenges</div>
+        <div class="perk-desc">Work on a real-world problem statement. Build something that actually matters using AI.</div>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">🍕</div>
+        <div class="perk-title">Food &amp; Fuel</div>
+        <div class="perk-desc">Dinner, midnight snacks, breakfast and lunch provided. Stay focused, stay fed.</div>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">🌐</div>
+        <div class="perk-title">Network &amp; Community</div>
+        <div class="perk-desc">Meet fellow AI enthusiasts, builders, and founders. Your tribe is here.</div>
+      </div>
+    </div>
+
+    <div class="entry-banner">
+      <div class="entry-left">
+        <div class="entry-label">Registration Fee</div>
+        <div class="entry-value">₹2,499</div>
+        <div class="entry-sub">Per team · Registrations are now closed</div>
+      </div>
+      <div style="width:1px;height:80px;background:rgba(240,237,204,0.2);"></div>
+      <div class="entry-right">
+        <div class="entry-label">Team Size</div>
+        <div class="entry-value">2–3</div>
+        <div class="entry-sub">Members per team · Inter-college welcome</div>
+      </div>
+    </div>
+
+    <div class="venue-tag">📍 <strong>Mesa School of Business</strong> · Bengaluru · April 4–5, 2026</div>
+  </div>
+</div>
+
+</body>
+</html>
